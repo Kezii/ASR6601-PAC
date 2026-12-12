@@ -32,32 +32,32 @@ impl RegisterBlock {
     pub const fn saesr(&self) -> &Saesr {
         &self.saesr
     }
-    #[doc = "0x0c - General-purpose register 0"]
+    #[doc = "0x0c - PKA control register (PKACR) / hash control register (HASHCR)"]
     #[inline(always)]
     pub const fn saegpr0(&self) -> &Saegpr0 {
         &self.saegpr0
     }
-    #[doc = "0x10 - General-purpose register 1"]
+    #[doc = "0x10 - PKA status register (PKASR)"]
     #[inline(always)]
     pub const fn saegpr1(&self) -> &Saegpr1 {
         &self.saegpr1
     }
-    #[doc = "0x14 - General-purpose register 2"]
+    #[doc = "0x14 - PKA operand length high byte (PKAPLENH)"]
     #[inline(always)]
     pub const fn saegpr2(&self) -> &Saegpr2 {
         &self.saegpr2
     }
-    #[doc = "0x18 - General-purpose register 3"]
+    #[doc = "0x18 - PKA operand length low byte (PKAPLENL)"]
     #[inline(always)]
     pub const fn saegpr3(&self) -> &Saegpr3 {
         &self.saegpr3
     }
-    #[doc = "0x1c - General-purpose register 4"]
+    #[doc = "0x1c - PKA exponent length high byte (PKAELENH)"]
     #[inline(always)]
     pub const fn saegpr4(&self) -> &Saegpr4 {
         &self.saegpr4
     }
-    #[doc = "0x20 - General-purpose register 5"]
+    #[doc = "0x20 - PKA exponent length low byte (PKAELENL)"]
     #[inline(always)]
     pub const fn saegpr5(&self) -> &Saegpr5 {
         &self.saegpr5
@@ -103,35 +103,35 @@ pub mod saehcr;
 pub type Saesr = crate::Reg<saesr::SaesrSpec>;
 #[doc = "Status register"]
 pub mod saesr;
-#[doc = "SAEGPR0 (rw) register accessor: General-purpose register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr0::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr0`] module"]
+#[doc = "SAEGPR0 (rw) register accessor: PKA control register (PKACR) / hash control register (HASHCR)\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr0::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr0`] module"]
 #[doc(alias = "SAEGPR0")]
 pub type Saegpr0 = crate::Reg<saegpr0::Saegpr0Spec>;
-#[doc = "General-purpose register 0"]
+#[doc = "PKA control register (PKACR) / hash control register (HASHCR)"]
 pub mod saegpr0;
-#[doc = "SAEGPR1 (rw) register accessor: General-purpose register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr1::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr1`] module"]
+#[doc = "SAEGPR1 (rw) register accessor: PKA status register (PKASR)\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr1::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr1`] module"]
 #[doc(alias = "SAEGPR1")]
 pub type Saegpr1 = crate::Reg<saegpr1::Saegpr1Spec>;
-#[doc = "General-purpose register 1"]
+#[doc = "PKA status register (PKASR)"]
 pub mod saegpr1;
-#[doc = "SAEGPR2 (rw) register accessor: General-purpose register 2\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr2::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr2`] module"]
+#[doc = "SAEGPR2 (rw) register accessor: PKA operand length high byte (PKAPLENH)\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr2::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr2`] module"]
 #[doc(alias = "SAEGPR2")]
 pub type Saegpr2 = crate::Reg<saegpr2::Saegpr2Spec>;
-#[doc = "General-purpose register 2"]
+#[doc = "PKA operand length high byte (PKAPLENH)"]
 pub mod saegpr2;
-#[doc = "SAEGPR3 (rw) register accessor: General-purpose register 3\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr3::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr3`] module"]
+#[doc = "SAEGPR3 (rw) register accessor: PKA operand length low byte (PKAPLENL)\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr3::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr3`] module"]
 #[doc(alias = "SAEGPR3")]
 pub type Saegpr3 = crate::Reg<saegpr3::Saegpr3Spec>;
-#[doc = "General-purpose register 3"]
+#[doc = "PKA operand length low byte (PKAPLENL)"]
 pub mod saegpr3;
-#[doc = "SAEGPR4 (rw) register accessor: General-purpose register 4\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr4::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr4`] module"]
+#[doc = "SAEGPR4 (rw) register accessor: PKA exponent length high byte (PKAELENH)\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr4::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr4`] module"]
 #[doc(alias = "SAEGPR4")]
 pub type Saegpr4 = crate::Reg<saegpr4::Saegpr4Spec>;
-#[doc = "General-purpose register 4"]
+#[doc = "PKA exponent length high byte (PKAELENH)"]
 pub mod saegpr4;
-#[doc = "SAEGPR5 (rw) register accessor: General-purpose register 5\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr5::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr5`] module"]
+#[doc = "SAEGPR5 (rw) register accessor: PKA exponent length low byte (PKAELENL)\n\nYou can [`read`](crate::Reg::read) this register and get [`saegpr5::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saegpr5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saegpr5`] module"]
 #[doc(alias = "SAEGPR5")]
 pub type Saegpr5 = crate::Reg<saegpr5::Saegpr5Spec>;
-#[doc = "General-purpose register 5"]
+#[doc = "PKA exponent length low byte (PKAELENL)"]
 pub mod saegpr5;
 #[doc = "SAEMASKCR (rw) register accessor: Mask control register\n\nYou can [`read`](crate::Reg::read) this register and get [`saemaskcr::R`]. You can [`write_with_zero`](crate::Reg::write_with_zero) this register using [`saemaskcr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@saemaskcr`] module"]
 #[doc(alias = "SAEMASKCR")]

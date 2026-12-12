@@ -2,6 +2,10 @@
 pub type R = crate::R<SaecrSpec>;
 #[doc = "Register `SAECR` writer"]
 pub type W = crate::W<SaecrSpec>;
+#[doc = "Field `CEN` reader - Security engine enable; the SDK SHA init writes 0x31 (CEN, WORD_WRITE and ENDIAN_TRANSFORM)"]
+pub type CenR = crate::BitReader;
+#[doc = "Field `CEN` writer - Security engine enable; the SDK SHA init writes 0x31 (CEN, WORD_WRITE and ENDIAN_TRANSFORM)"]
+pub type CenW<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `WORD_WRITE` reader - Word write"]
 pub type WordWriteR = crate::BitReader;
 #[doc = "Field `WORD_WRITE` writer - Word write"]
@@ -19,6 +23,11 @@ pub type InterruptEnableR = crate::BitReader;
 #[doc = "Field `INTERRUPT_ENABLE` writer - Interrupt enable"]
 pub type InterruptEnableW<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 0 - Security engine enable; the SDK SHA init writes 0x31 (CEN, WORD_WRITE and ENDIAN_TRANSFORM)"]
+    #[inline(always)]
+    pub fn cen(&self) -> CenR {
+        CenR::new((self.bits & 1) != 0)
+    }
     #[doc = "Bit 4 - Word write"]
     #[inline(always)]
     pub fn word_write(&self) -> WordWriteR {
@@ -41,6 +50,11 @@ impl R {
     }
 }
 impl W {
+    #[doc = "Bit 0 - Security engine enable; the SDK SHA init writes 0x31 (CEN, WORD_WRITE and ENDIAN_TRANSFORM)"]
+    #[inline(always)]
+    pub fn cen(&mut self) -> CenW<'_, SaecrSpec> {
+        CenW::new(self, 0)
+    }
     #[doc = "Bit 4 - Word write"]
     #[inline(always)]
     pub fn word_write(&mut self) -> WordWriteW<'_, SaecrSpec> {

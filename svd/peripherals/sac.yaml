@@ -18,6 +18,10 @@ registers:
       access: read-write
       fields:
         field:
+          - name: CEN
+            description: Security engine enable; the SDK SHA init writes 0x31 (CEN, WORD_WRITE and ENDIAN_TRANSFORM)
+            bitOffset: '0'
+            bitWidth: '1'
           - name: WORD_WRITE
             description: Word write
             bitOffset: '4'
@@ -89,35 +93,173 @@ registers:
             bitOffset: '4'
             bitWidth: '1'
     - name: SAEGPR0
-      description: General-purpose register 0
+      description: PKA control register (PKACR) / hash control register (HASHCR)
       addressOffset: '0xC'
       size: '32'
       access: read-write
+      fields:
+        field:
+          - name: PKA_CMD
+            description: PKA command, active in PKA mode
+            bitOffset: '0'
+            bitWidth: '7'
+            enumeratedValues:
+              enumeratedValue:
+                - name: LONG_ADD
+                  description: Long addition
+                  value: '0x0'
+                - name: LONG_SUB
+                  description: Long subtraction
+                  value: '0x1'
+                - name: LONG_LSHIFT
+                  description: Long left shift
+                  value: '0x2'
+                - name: LONG_RSHIFT
+                  description: Long right shift
+                  value: '0x3'
+                - name: LONG_CMP
+                  description: Long compare
+                  value: '0x4'
+                - name: MOD_ADD
+                  description: Modular addition
+                  value: '0x5'
+                - name: MOD_SUB
+                  description: Modular subtraction
+                  value: '0x6'
+                - name: MOD_PSUB
+                  description: Modular subtraction with a result less than p
+                  value: '0x7'
+                - name: LONG_MUL
+                  description: Long multiplication
+                  value: '0x8'
+                - name: MOD_INV
+                  description: Modular inverse
+                  value: '0x9'
+                - name: MOD_INV_INIT
+                  description: Modular inverse initialization
+                  value: '0xA'
+                - name: MOD_MUL_PRE
+                  description: Modular multiplication precomputation
+                  value: '0x10'
+                - name: MOD_MUL_INIT
+                  description: Modular multiplication initialization
+                  value: '0x11'
+                - name: INT_MOD_MUL
+                  description: Integer modular multiplication
+                  value: '0x20'
+                - name: MG_MOD_MUL
+                  description: Montgomery modular multiplication
+                  value: '0x21'
+                - name: MG_MOD_SQR
+                  description: Montgomery modular square
+                  value: '0x22'
+                - name: Q_MODE
+                  description: Quick modular exponentiation
+                  value: '0x24'
+                - name: S1_MODE
+                  description: Secure modular exponentiation, one check
+                  value: '0x25'
+                - name: S2_MODE
+                  description: Quick modular exponentiation, two checks
+                  value: '0x26'
+                - name: ECC_PADD
+                  description: ECC prime-field point addition
+                  value: '0x30'
+                - name: ECC_PDOUBLE
+                  description: ECC prime-field point doubling
+                  value: '0x31'
+                - name: ECC_PSMUL
+                  description: ECC prime-field security multiplication
+                  value: '0x32'
+                - name: ECC_PQMUL
+                  description: ECC prime-field quick multiplication
+                  value: '0x33'
+                - name: DIV
+                  description: Division
+                  value: '0x40'
+          - name: HASH_ALG
+            description: Hash algorithm, active in hash mode
+            bitOffset: '0'
+            bitWidth: '7'
+            enumeratedValues:
+              enumeratedValue:
+                - name: SHA1
+                  description: SHA-1
+                  value: '0x0'
+                - name: SHA224
+                  description: SHA-224
+                  value: '0x1'
+                - name: SHA256
+                  description: SHA-256
+                  value: '0x2'
+                - name: SHA384
+                  description: SHA-384
+                  value: '0x3'
+                - name: SHA512
+                  description: SHA-512
+                  value: '0x4'
+                - name: SM3
+                  description: SM3
+                  value: '0x7'
+          - name: RUN
+            description: Start the selected PKA command or hash operation
+            bitOffset: '7'
+            bitWidth: '1'
     - name: SAEGPR1
-      description: General-purpose register 1
+      description: PKA status register (PKASR)
       addressOffset: '0x10'
       size: '32'
       access: read-write
+      fields:
+        field:
+          - name: STATUS
+            description: PKA result status; the vendor ECDSA flow observes 0x5a on success and 0xa5 when no modular inverse exists
+            bitOffset: '0'
+            bitWidth: '8'
     - name: SAEGPR2
-      description: General-purpose register 2
+      description: PKA operand length high byte (PKAPLENH)
       addressOffset: '0x14'
       size: '32'
       access: read-write
+      fields:
+        field:
+          - name: LEN
+            description: High byte of the PKA operand length in bits
+            bitOffset: '0'
+            bitWidth: '8'
     - name: SAEGPR3
-      description: General-purpose register 3
+      description: PKA operand length low byte (PKAPLENL)
       addressOffset: '0x18'
       size: '32'
       access: read-write
+      fields:
+        field:
+          - name: LEN
+            description: Low byte of the PKA operand length in bits
+            bitOffset: '0'
+            bitWidth: '8'
     - name: SAEGPR4
-      description: General-purpose register 4
+      description: PKA exponent length high byte (PKAELENH)
       addressOffset: '0x1C'
       size: '32'
       access: read-write
+      fields:
+        field:
+          - name: LEN
+            description: High byte of the PKA exponent length in bits
+            bitOffset: '0'
+            bitWidth: '8'
     - name: SAEGPR5
-      description: General-purpose register 5
+      description: PKA exponent length low byte (PKAELENL)
       addressOffset: '0x20'
       size: '32'
       access: read-write
+      fields:
+        field:
+          - name: LEN
+            description: Low byte of the PKA exponent length in bits
+            bitOffset: '0'
+            bitWidth: '8'
     - name: SAEMASKCR
       description: Mask control register
       addressOffset: '0x24'
