@@ -555,6 +555,51 @@ impl core::fmt::Debug for Rngc {
 }
 #[doc = "Hardware random-number generator"]
 pub mod rngc;
+#[doc = "Security algorithm working RAM window"]
+pub type CryptoAramMix = crate::Periph<crypto_aram_mix::RegisterBlock, 0x4003_0000>;
+impl core::fmt::Debug for CryptoAramMix {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("CryptoAramMix").finish()
+    }
+}
+#[doc = "Security algorithm working RAM window"]
+pub mod crypto_aram_mix;
+#[doc = "Security algorithm working RAM window"]
+pub type CryptoAramAlong = crate::Periph<crypto_aram_along::RegisterBlock, 0x4003_1000>;
+impl core::fmt::Debug for CryptoAramAlong {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("CryptoAramAlong").finish()
+    }
+}
+#[doc = "Security algorithm working RAM window"]
+pub mod crypto_aram_along;
+#[doc = "PKA/RSA crypto ARAM operand view"]
+pub type CryptoAramPka = crate::Periph<crypto_aram_pka::RegisterBlock, 0x4003_0000>;
+impl core::fmt::Debug for CryptoAramPka {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("CryptoAramPka").finish()
+    }
+}
+#[doc = "PKA/RSA crypto ARAM operand view"]
+pub mod crypto_aram_pka;
+#[doc = "ECC crypto ARAM operand view"]
+pub type CryptoAramEcc = crate::Periph<crypto_aram_ecc::RegisterBlock, 0x4003_0000>;
+impl core::fmt::Debug for CryptoAramEcc {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("CryptoAramEcc").finish()
+    }
+}
+#[doc = "ECC crypto ARAM operand view"]
+pub mod crypto_aram_ecc;
+#[doc = "SHA crypto ARAM operand view"]
+pub type CryptoAramSha = crate::Periph<crypto_aram_sha::RegisterBlock, 0x4003_1000>;
+impl core::fmt::Debug for CryptoAramSha {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("CryptoAramSha").finish()
+    }
+}
+#[doc = "SHA crypto ARAM operand view"]
+pub mod crypto_aram_sha;
 #[no_mangle]
 static mut DEVICE_PERIPHERALS: bool = false;
 #[doc = r" All the peripherals."]
@@ -644,6 +689,16 @@ pub struct Peripherals {
     pub sac: Sac,
     #[doc = "RNGC"]
     pub rngc: Rngc,
+    #[doc = "CRYPTO_ARAM_MIX"]
+    pub crypto_aram_mix: CryptoAramMix,
+    #[doc = "CRYPTO_ARAM_ALONG"]
+    pub crypto_aram_along: CryptoAramAlong,
+    #[doc = "CRYPTO_ARAM_PKA"]
+    pub crypto_aram_pka: CryptoAramPka,
+    #[doc = "CRYPTO_ARAM_ECC"]
+    pub crypto_aram_ecc: CryptoAramEcc,
+    #[doc = "CRYPTO_ARAM_SHA"]
+    pub crypto_aram_sha: CryptoAramSha,
 }
 impl Peripherals {
     #[doc = r" Returns all the peripherals *once*."]
@@ -708,6 +763,11 @@ impl Peripherals {
             dmac1: Dmac1::steal(),
             sac: Sac::steal(),
             rngc: Rngc::steal(),
+            crypto_aram_mix: CryptoAramMix::steal(),
+            crypto_aram_along: CryptoAramAlong::steal(),
+            crypto_aram_pka: CryptoAramPka::steal(),
+            crypto_aram_ecc: CryptoAramEcc::steal(),
+            crypto_aram_sha: CryptoAramSha::steal(),
         }
     }
 }

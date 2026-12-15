@@ -70,3 +70,6 @@ device:
     - rngc.yaml
     - crypto_aram_mix.yaml
     - crypto_aram_along.yaml
+    - crypto_aram_pka.yaml
+    - crypto_aram_ecc.yaml
+    - crypto_aram_sha.yaml

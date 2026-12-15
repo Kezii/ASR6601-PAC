@@ -1,0 +1,53 @@
+name: CRYPTO_ARAM_SHA
+description: SHA crypto ARAM operand view
+baseAddress: '0x40031000'
+addressBlock:
+  offset: '0'
+  size: '0x1000'
+  usage: registers
+registers:
+  cluster:
+      - name: VE
+        description: SHA VE state window
+        addressOffset: '0x000'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '4'
+          dimIncrement: '4'
+      - name: WD
+        description: SHA WD block window
+        addressOffset: '0x010'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '16'
+          dimIncrement: '4'
+      - name: VAD
+        description: SHA VAD state window
+        addressOffset: '0x300'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '4'
+          dimIncrement: '4'
+      - name: K
+        description: SHA K constant window
+        addressOffset: '0x310'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '64'
+          dimIncrement: '4'
