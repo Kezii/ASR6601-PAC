@@ -1,6 +1,6 @@
 [package]
 name = "asr6601-pac"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 description = "Peripheral Access Crate for ASRmicro ASR6601 series microcontroller"
 license = "MIT"
