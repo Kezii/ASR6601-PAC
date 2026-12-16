@@ -114,6 +114,12 @@ The manual, the vendor SVD/headers, and the SDK disagree in places. Notable case
   are descriptive and do not come from the manual or vendor SVD.
 * **No invented documentation.** Registers without a trusted field source stay
   bare; reserved regions are not published as registers.
+* **Crypto ARAM windows are register-backed views.** `CRYPTO_ARAM_MIX` and
+  `CRYPTO_ARAM_ALONG` are mapped as 1024-word register arrays, together with
+  named PKA, ECC and SHA operand views at the same base addresses matching the
+  layouts in `documents/algorithm.h`. The views overlap because the crypto
+  engine reuses the ARAM per algorithm; select the view matching the active
+  command.
 
 ## Hardware verification
 

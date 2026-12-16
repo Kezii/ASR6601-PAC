@@ -4,4 +4,13 @@ baseAddress: '0x40031000'
 addressBlock:
   offset: '0'
   size: '0x1000'
-  usage: buffer
+  usage: registers
+registers:
+  register:
+    - name: WORD%s
+      description: Crypto ARAM 32-bit word
+      addressOffset: '0'
+      size: '32'
+      access: read-write
+      dim: '1024'
+      dimIncrement: '4'

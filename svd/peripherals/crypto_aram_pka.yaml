@@ -1,0 +1,75 @@
+name: CRYPTO_ARAM_PKA
+description: PKA/RSA crypto ARAM operand view
+baseAddress: '0x40030000'
+addressBlock:
+  offset: '0'
+  size: '0x1000'
+  usage: registers
+registers:
+  cluster:
+      - name: P
+        description: PKA/RSA P operand window
+        addressOffset: '0x000'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: E
+        description: PKA/RSA E exponent window
+        addressOffset: '0x100'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: A
+        description: PKA/RSA A operand window
+        addressOffset: '0x200'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: H
+        description: PKA/RSA H operand window
+        addressOffset: '0x600'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: D
+        description: PKA/RSA D operand window
+        addressOffset: '0x72c'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: B
+        description: PKA/RSA B operand window
+        addressOffset: '0x800'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'

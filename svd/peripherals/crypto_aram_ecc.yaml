@@ -1,0 +1,97 @@
+name: CRYPTO_ARAM_ECC
+description: ECC crypto ARAM operand view
+baseAddress: '0x40030000'
+addressBlock:
+  offset: '0'
+  size: '0x1000'
+  usage: registers
+registers:
+  cluster:
+      - name: P
+        description: ECC P operand window
+        addressOffset: '0x000'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: A
+        description: ECC A curve parameter window
+        addressOffset: '0x044'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: K
+        description: ECC K scalar window
+        addressOffset: '0x088'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: Q0X
+        description: ECC Q0 X coordinate window
+        addressOffset: '0x0cc'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: Q0Y
+        description: ECC Q0 Y coordinate window
+        addressOffset: '0x6cc'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: Q1X
+        description: ECC Q1 X coordinate window
+        addressOffset: '0x110'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: Q1Y
+        description: ECC Q1 Y coordinate window
+        addressOffset: '0x710'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '8'
+          dimIncrement: '4'
+      - name: MASK
+        description: ECC mask window
+        addressOffset: '0x644'
+        register:
+        - name: WORD%s
+          description: 32-bit word
+          addressOffset: '0'
+          size: '32'
+          access: read-write
+          dim: '2'
+          dimIncrement: '4'
