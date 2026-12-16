@@ -213,9 +213,17 @@ registers:
       fields:
         field:
           - name: STATUS
-            description: PKA result status; the vendor ECDSA flow observes 0x5a on success and 0xa5 when no modular inverse exists
+            description: PKA result status; 0x5a on success and 0xa5 when no modular inverse exists; other values are reserved/unmapped
             bitOffset: '0'
             bitWidth: '8'
+            enumeratedValues:
+              enumeratedValue:
+                - name: SUCCESS
+                  description: PKA command completed successfully
+                  value: '0x5a'
+                - name: NO_INVERSE
+                  description: No modular inverse exists
+                  value: '0xa5'
     - name: SAEGPR2
       description: PKA operand length high byte (PKAPLENH)
       addressOffset: '0x14'
